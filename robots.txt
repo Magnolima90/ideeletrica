@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ideeletrica.pages.dev/sitemap.xml
