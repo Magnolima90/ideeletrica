@@ -1,6 +1,6 @@
 # IDE'ELETRICA — Site institucional
 
-![IDE'ELETRICA](img/gen-hero.webp)
+![IDE'ELETRICA](img/hero-manga.webp)
 
 Site institucional da **IDE'ELETRICA** (Fortaleza-CE): instalações elétricas residenciais, comerciais e prediais, automação, câmeras CFTV, interfones, painéis elétricos e SDAI.
 
