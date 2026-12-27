@@ -218,14 +218,20 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 @media(max-width:600px){
 section{padding:56px 0}
 .sec-head{margin-bottom:2rem}
-.hero{min-height:min(94svh,760px);padding:6.5rem 0 2rem;align-items:flex-end}
-.hero-bg img{object-position:center 10%}
-.hero-bg::after{background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 22%),linear-gradient(0deg,var(--black) 0%,rgba(10,10,10,.97) 34%,rgba(10,10,10,.82) 52%,rgba(10,10,10,.32) 72%,rgba(10,10,10,.04) 100%)}
-.hero .kicker{font-size:.72rem;margin-bottom:.8rem}
-.hero h1{font-size:clamp(1.95rem,8.4vw,2.4rem);line-height:1.13;max-width:15ch;text-wrap:balance}
-.hero .sub{font-size:1rem;line-height:1.5;max-width:34ch;margin:.95rem 0 1.35rem}
-.hero-cta{flex-direction:column;flex-wrap:nowrap;gap:.7rem}
-.hero-cta .btn{width:100%;white-space:nowrap;padding:.95rem 1rem}
+.hero{min-height:calc(100svh - 64px - env(safe-area-inset-bottom));padding:calc(clamp(300px,48svh,430px) - 1rem) 0 1rem;align-items:flex-end;background:var(--black)}
+.hero-bg{inset:0 0 auto;height:clamp(300px,48svh,430px)}
+.hero-bg picture{display:block;height:100%}
+.hero-bg img{object-position:center 8%}
+.hero-bg::after{background:linear-gradient(180deg,rgba(10,10,10,.48) 0%,rgba(10,10,10,0) 20%,rgba(10,10,10,0) 54%,rgba(10,10,10,.72) 79%,var(--black) 100%)}
+.hero .kicker{font-size:.64rem;letter-spacing:.22em;gap:.5rem;margin-bottom:.55rem}
+.hero .kicker::before{width:1.4rem}
+.hero h1{font-size:clamp(1.65rem,7.2vw,1.8rem);line-height:1.18;max-width:100%;text-wrap:balance}
+.hero .sub{font-size:.95rem;line-height:1.45;max-width:36ch;margin:.7rem 0 1rem}
+.hero-cta{flex-direction:column;flex-wrap:nowrap;gap:.6rem}
+.hero-cta .btn{width:100%;min-height:50px;white-space:nowrap;padding:.8rem .9rem;font-size:.92rem}
+.hero-cta .btn-ghost{width:calc(100% - 60px)}
+.ig-float{right:1rem;bottom:calc(64px + env(safe-area-inset-bottom) + 1.1rem);width:48px;height:48px}
+.ig-float svg{width:25px;height:25px}
 .serv-grid,.serv-grid.cols3{gap:2.2rem}
 .filters{margin-bottom:1.6rem}
 .note{margin-top:1.6rem}
