@@ -28,11 +28,26 @@ filterBtns.forEach(btn => {
   const f = btn.dataset.filter;
   if (f !== "todos" && ![...projItems].some(fig => fig.dataset.cat.split(" ").includes(f))) btn.hidden = true;
 });
+let projFilter = "todos", projExpanded = false;
+const moreBtn = document.getElementById("moreProj");
+const applyProj = () => {
+  let shown = 0;
+  projItems.forEach(fig => {
+    const match = projFilter === "todos" || fig.dataset.cat.split(" ").includes(projFilter);
+    fig.classList.toggle("hide", !match);
+    const overLimit = match && projFilter === "todos" && !projExpanded && shown >= 6;
+    fig.classList.toggle("more-hide", overLimit);
+    if (match) shown++;
+  });
+  if (moreBtn) moreBtn.hidden = !(projFilter === "todos" && !projExpanded && shown > 6);
+};
 filterBtns.forEach(btn => btn.addEventListener("click", () => {
   filterBtns.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-  const f = btn.dataset.filter;
-  projItems.forEach(fig => fig.classList.toggle("hide", f !== "todos" && !fig.dataset.cat.split(" ").includes(f)));
+  projFilter = btn.dataset.filter;
+  applyProj();
 }));
+if (moreBtn) moreBtn.addEventListener("click", () => { projExpanded = true; applyProj(); });
+applyProj();
 const lb = document.getElementById("lightbox");
 if (lb) {
   const lbImg = lb.querySelector("img"), lbTitle = lb.querySelector("h3"),
