@@ -16,8 +16,12 @@ if (burger && menu) {
   document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { closeMenu(); burger.focus(); } });
 }
 
-// Reveal on scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
+// Reveal on scroll (uma vez, em cascata leve entre irmãos)
+document.querySelectorAll(".reveal").forEach(el => {
+  const sibs = [...el.parentElement.children].filter(c => c.classList.contains("reveal"));
+  el.style.setProperty("--d", Math.min(sibs.indexOf(el), 5) * 0.09 + "s");
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1, rootMargin: "0px 0px -6% 0px" });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 // Portfólio: filtros + lightbox
