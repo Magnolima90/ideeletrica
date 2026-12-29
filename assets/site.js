@@ -170,3 +170,41 @@ document.querySelectorAll("[data-share]").forEach(btn => {
 
 const ano = document.getElementById("ano");
 if (ano) ano.textContent = new Date().getFullYear();
+
+// Tilt 3D leve nos cards de serviço (só desktop com mouse; desligado no mobile e em reduced-motion)
+(() => {
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 861px)");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!fine.matches || reduce.matches) return;
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.classList.add("tilting");
+      card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-6px)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      card.classList.remove("tilting");
+      card.style.transform = "";
+    });
+  });
+})();
+
+// Botão voltar ao topo (discreto; aparece após rolar)
+(() => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "to-top";
+  btn.setAttribute("aria-label", "Voltar ao topo da página");
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(btn);
+  const toggle = () => btn.classList.toggle("show", window.scrollY > 600);
+  window.addEventListener("scroll", toggle, { passive: true });
+  toggle();
+  btn.addEventListener("click", () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+})();
