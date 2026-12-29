@@ -121,9 +121,52 @@ if (form) {
       `\n\nPode me passar um orçamento? Posso anexar fotos do local nesta conversa.`;
     okBox.textContent = "Tudo certo! Abrindo o WhatsApp da IDE'ELETRICA com sua solicitação pronta — você poderá anexar fotos na conversa.";
     okBox.hidden = false;
-    window.open(wa(msg), "_blank", "noopener");
+    const btn = form.querySelector(".btn-send"), label = btn && btn.querySelector(".send-label");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Abre a aba já no clique (evita bloqueio de pop-up) e direciona após o loader breve
+    const win = window.open("", "_blank");
+    if (btn && !reduce) {
+      btn.classList.add("sending"); btn.disabled = true;
+      if (label) label.textContent = "Abrindo o WhatsApp";
+    }
+    setTimeout(() => {
+      if (win) { win.opener = null; win.location.href = wa(msg); }
+      else window.open(wa(msg), "_blank", "noopener");
+      if (btn) setTimeout(() => {
+        btn.classList.remove("sending"); btn.disabled = false;
+        if (label) label.textContent = "Solicitar meu orçamento";
+      }, 900);
+    }, reduce ? 0 : 650);
   });
 }
+
+// Compartilhar o site (Web Share API; sem suporte, copia o link)
+document.querySelectorAll("[data-share]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const label = btn.querySelector(".share-label");
+    const data = {
+      title: "IDE'ELETRICA — Instalações elétricas em Fortaleza-CE",
+      text: "Instalações elétricas, automação, câmeras e interfones em Fortaleza-CE. Peça orçamento pelo WhatsApp:",
+      url: "https://ideeletrica.pages.dev/"
+    };
+    const feedback = txt => {
+      if (!label) return;
+      const original = label.textContent;
+      label.textContent = txt;
+      setTimeout(() => { label.textContent = original; }, 2400);
+    };
+    if (navigator.share) {
+      try { await navigator.share(data); } catch (e) { /* usuário cancelou */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(data.url);
+      feedback("Link copiado!");
+    } catch (e) {
+      feedback(data.url);
+    }
+  });
+});
 
 const ano = document.getElementById("ano");
 if (ano) ano.textContent = new Date().getFullYear();

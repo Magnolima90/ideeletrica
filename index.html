@@ -32,7 +32,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quais serviços a IDE'ELETRICA oferece?", "acceptedAnswer": {"@type": "Answer", "text": "Instalações elétricas residenciais, comerciais e prediais, montagem e organização de quadros elétricos, infraestrutura elétrica, iluminação e sistemas de LED, automação residencial e comercial, instalação de câmeras CFTV, sistemas de interfonia, controle de acesso e sistemas de detecção e alarme de incêndio (SDAI)."}}, {"@type": "Question", "name": "A empresa atende residências e empresas?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O atendimento é para residências, comércios, empresas e condomínios, do serviço pontual à instalação completa."}}, {"@type": "Question", "name": "Quais regiões são atendidas?", "acceptedAnswer": {"@type": "Answer", "text": "A IDE'ELETRICA é de Fortaleza-CE. Para confirmar o atendimento no seu bairro ou cidade, chame no WhatsApp informando a localização do serviço."}}, {"@type": "Question", "name": "Como solicitar um orçamento?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo formulário desta página, pelo botão flutuante de WhatsApp ou pelos botões de cada serviço. A mensagem já chega organizada no WhatsApp da empresa."}}, {"@type": "Question", "name": "A empresa oferece garantia do serviço?", "acceptedAnswer": {"@type": "Answer", "text": "As condições de garantia são combinadas no orçamento, conforme o tipo de serviço executado. Pergunte no WhatsApp antes de fechar para deixar tudo registrado."}}, {"@type": "Question", "name": "Quais formas de pagamento são aceitas?", "acceptedAnswer": {"@type": "Answer", "text": "As formas de pagamento são combinadas no orçamento. Confirme as condições pelo WhatsApp ao solicitar o seu."}}]}
 </script>
-<link rel="stylesheet" href="assets/site.css?v=202612282">
+<link rel="stylesheet" href="assets/site.css?v=202612291">
 <meta name="google-site-verification" content="UuMLjTFacQhzydxLP21PJUIyt-CCC9Lwq0gQ8yB9t8k" />
 </head>
 <body>
@@ -273,18 +273,21 @@
     <form id="orcForm" class="reveal" novalidate>
       <h3>Formulário de orçamento</h3>
       <p class="hint">Só o essencial: nome, WhatsApp, bairro e serviço. A solicitação abre pronta no WhatsApp da IDE'ELETRICA.</p>
-      <div class="field"><label for="nome">Nome completo *</label>
-        <input id="nome" name="nome" autocomplete="name" required placeholder="Seu nome" aria-describedby="err-nome">
+      <div class="field float">
+        <input id="nome" name="nome" autocomplete="name" required placeholder=" " aria-describedby="err-nome">
+        <label for="nome">Nome completo *</label>
         <p class="field-error" id="err-nome" hidden></p></div>
       <div class="frow">
-        <div class="field"><label for="whatsapp">WhatsApp *</label>
-          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(85) 99999-9999" aria-describedby="err-whatsapp">
+        <div class="field float">
+          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" " aria-describedby="err-whatsapp">
+          <label for="whatsapp">WhatsApp *</label>
           <p class="field-error" id="err-whatsapp" hidden></p></div>
-        <div class="field"><label for="bairro">Bairro *</label>
-          <input id="bairro" name="bairro" autocomplete="address-level3" required placeholder="Seu bairro em Fortaleza" aria-describedby="err-bairro">
+        <div class="field float">
+          <input id="bairro" name="bairro" autocomplete="address-level3" required placeholder=" " aria-describedby="err-bairro">
+          <label for="bairro">Bairro *</label>
           <p class="field-error" id="err-bairro" hidden></p></div>
       </div>
-      <div class="field"><label for="servico">Serviço desejado *</label>
+      <div class="field float float-select">
         <select id="servico" name="servico" required aria-describedby="err-servico">
           <option value="">Selecione o serviço</option>
           <optgroup label="Instalações Elétricas"><option>Instalações elétricas residenciais</option><option>Instalações elétricas comerciais</option><option>Instalações elétricas prediais</option><option>Montagem e organização de quadros elétricos</option><option>Infraestrutura elétrica</option><option>Iluminação e sistemas de LED</option></optgroup>
@@ -292,9 +295,11 @@
           <optgroup label="Segurança Eletrônica"><option>Instalação de câmeras CFTV</option><option>Sistemas de interfonia</option><option>Controle de acesso</option><option>Infraestrutura para sistemas de segurança</option></optgroup>
           <optgroup label="Sistemas de Segurança Contra Incêndio"><option>Detecção e alarme de incêndio (SDAI)</option><option>Infraestrutura para sistemas de alarme</option><option>Instalação e manutenção</option></optgroup>
           <option>Outro</option>
-        </select><p class="field-error" id="err-servico" hidden></p></div>
-      <div class="field"><label for="desc">Descrição do serviço (opcional)</label>
-        <textarea id="desc" name="desc" placeholder="Ex.: trocar o quadro elétrico e instalar tomadas na sala..."></textarea></div>
+        </select>
+        <label for="servico">Serviço desejado *</label><p class="field-error" id="err-servico" hidden></p></div>
+      <div class="field float">
+        <textarea id="desc" name="desc" placeholder=" "></textarea>
+        <label for="desc">Descrição do serviço (opcional)</label></div>
       <div class="field"><label>Urgência (opcional)</label>
         <div class="seg" role="radiogroup" aria-label="Urgência">
           <label><input type="radio" name="urgencia" value="Normal" checked><span>Normal</span></label>
@@ -303,7 +308,7 @@
       <p class="form-note" style="text-align:left">Você poderá anexar fotos na conversa do WhatsApp — fotos do local ou do quadro agilizam a avaliação.</p>
       <p class="form-error" id="formError" role="alert" hidden></p>
       <p class="form-success" id="formSuccess" role="status" hidden></p>
-      <button class="btn" type="submit">Solicitar meu orçamento</button>
+      <button class="btn btn-send" type="submit"><span class="send-label">Solicitar meu orçamento</span><svg class="send-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.2 13.8M21 3l-6.8 18-3.4-7.2L3.6 10.4z"/></svg><span class="send-loader" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <p class="form-note">Ao enviar, você é direcionado ao WhatsApp da IDE'ELETRICA com a mensagem pronta. Nenhum dado fica guardado neste site — veja a <a href="privacidade.html" style="color:var(--yellow);font-weight:700">política de privacidade</a>.</p>
     </form>
   </div>
@@ -332,7 +337,7 @@
     </div>
     <div class="foot-bottom">
       <span>© <span id="ano">2026</span> IDE'ELETRICA. Todos os direitos reservados.</span>
-      <span><a href="privacidade.html">Política de privacidade</a></span>
+      <button type="button" class="share-btn" data-share aria-label="Compartilhar o site da IDE'ELETRICA"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg><span class="share-label">Compartilhar site</span></button><span><a href="privacidade.html">Política de privacidade</a></span>
     </div>
   </div>
 </footer>
@@ -345,6 +350,6 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L4.6 29l7.3-1.9c1.3.7 2.7 1 4.1 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.4 0-2.8-.4-4-1.1l-.3-.2-3 .8.8-2.9-.2-.3a9.6 9.6 0 0 1-1.5-5C7.8 10.6 11.5 7 16 7s8.2 3.6 8.2 8-3.7 9.6-8.2 9.6zm4.5-6.9c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a13.4 13.4 0 0 1-6.6-5.8c-.2-.4.2-.4.6-1.3.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 4.1 1.2 2.6 3.4 5.1 6.2 6.7 2.3 1.3 3.2 1.4 4.4 1.2.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
 </a>
 
-<script src="assets/site.js?v=202612282" defer></script>
+<script src="assets/site.js?v=202612291" defer></script>
 </body>
 </html>

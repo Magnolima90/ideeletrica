@@ -298,3 +298,58 @@ footer{padding:2.8rem 0 calc(2rem + 64px + env(safe-area-inset-bottom))}
 .card:hover,.proj:hover{transform:none}
 .card:active,.proj:active{transform:translateY(-3px)}
 }
+
+/* ===== Componentes do kit Uiverse adaptados (29/12/2026) — preto/dourado ===== */
+/* Botão principal do hero/CTA com seta animada */
+.hero-cta .btn:not(.btn-ghost)::before{content:"→";order:2;font-size:1.15em;line-height:1;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.hero-cta .btn:not(.btn-ghost):hover::before,.hero-cta .btn:not(.btn-ghost):focus-visible::before{transform:translateX(5px)}
+.hero-cta .btn:not(.btn-ghost){box-shadow:0 12px 32px rgba(255,214,0,.18)}
+.hero-cta .btn:not(.btn-ghost):hover{box-shadow:0 16px 38px rgba(212,175,55,.28)}
+/* Cards serviços/projetos: brilho varrendo a foto + foco por teclado */
+.card .thumb::after,.proj::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,240,190,.16) 50%,transparent 58%);transform:translateX(-120%);transition:transform .9s ease;pointer-events:none;z-index:1}
+.card:hover .thumb::after,.card:focus-within .thumb::after{transform:translateX(120%)}
+.card:focus-within{transform:translateY(-6px)}
+.card:focus-within .thumb{border-color:var(--gold);box-shadow:0 22px 44px rgba(0,0,0,.42),0 0 0 1px rgba(212,175,55,.25)}
+.proj{position:relative}
+.proj::after{border-radius:var(--radius)}
+.proj:hover::after,.proj:focus-visible::after{transform:translateX(120%)}
+.proj:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:var(--radius)}
+.proj:focus-visible img{border-color:var(--gold)}
+/* Formulário: rótulo flutuante */
+.field.float{position:relative}
+.field.float input,.field.float textarea{padding:1.55rem 1rem .65rem}
+.field.float textarea{min-height:118px}
+.field.float label{position:absolute;left:1rem;top:1.02rem;margin:0;color:var(--muted);font-weight:400;font-size:1rem;pointer-events:none;transition:top .25s ease,font-size .25s ease,color .25s ease,letter-spacing .25s ease}
+.field.float input:focus+label,.field.float input:not(:placeholder-shown)+label,
+.field.float textarea:focus+label,.field.float textarea:not(:placeholder-shown)+label,
+.field.float-select label{top:.48rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.field.float input::placeholder,.field.float textarea::placeholder{color:transparent}
+.field.float-select select{padding:1.55rem 2.4rem .65rem 1rem;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;background-size:18px}
+.field.float-select label{pointer-events:none}
+/* Urgência (radio) refinada */
+.seg span{transition:border-color .25s,color .25s,background .25s,box-shadow .25s;gap:.5rem}
+.seg span::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--muted);transition:background .25s,border-color .25s,box-shadow .25s}
+.seg label:hover span{border-color:rgba(212,175,55,.55);color:var(--text)}
+.seg input:checked+span{background:rgba(255,214,0,.08);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+.seg input:checked+span::before{background:var(--yellow);border-color:var(--yellow);box-shadow:0 0 10px rgba(255,214,0,.65)}
+/* Botão enviar: avião + loader 3 pontos */
+.btn-send .send-plane{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s}
+.btn-send:hover .send-plane{transform:translate(3px,-3px) rotate(8deg)}
+.btn-send .send-loader{display:none;gap:.38rem;align-items:center}
+.btn-send .send-loader i{width:9px;height:9px;border-radius:50%;background:currentColor;animation:sendBounce .8s ease-in-out infinite}
+.btn-send .send-loader i:nth-child(2){animation-delay:.14s}
+.btn-send .send-loader i:nth-child(3){animation-delay:.28s}
+@keyframes sendBounce{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-7px);opacity:1}}
+.btn-send.sending{pointer-events:none;opacity:.92}
+.btn-send.sending .send-plane{display:none}
+.btn-send.sending .send-loader{display:inline-flex}
+/* Botão compartilhar (rodapé) */
+.share-btn{display:inline-flex;align-items:center;gap:.55rem;background:none;border:1px solid var(--line-soft);border-radius:99px;color:var(--muted);font:600 .88rem Inter,sans-serif;padding:.6rem 1.1rem;min-height:44px;cursor:pointer;transition:color .25s,border-color .25s,transform .25s}
+.share-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.share-btn:hover,.share-btn:focus-visible{color:var(--yellow);border-color:var(--gold);transform:translateY(-2px)}
+.foot-bottom{align-items:center}
+@media(max-width:600px){
+.hero-cta .btn:not(.btn-ghost)::before{font-size:1.05em}
+.field.float label{font-size:.95rem}
+.share-btn{padding:.55rem 1rem}
+}
